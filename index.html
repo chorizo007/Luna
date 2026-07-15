@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Una pequeña galería de recuerdos en tonos rosa." />
+  <!-- Configuración por defecto. Puedes cambiarlos si mueves el repo de sitio. -->
+  <meta name="gallery-repo" content="chorizo007/Luna" />
+  <meta name="gallery-path" content="photos" />
+  <title>Luna · Galería</title>
+
+  <!-- Tipografías -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,500;1,700&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Inter:wght@300;400;500&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="style.css" />
+  <link
+    rel="icon"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%92%97%3C/text%3E%3C/svg%3E"
+  />
+</head>
+<body>
+  <!-- Pétalos flotantes de fondo (sutiles) -->
+  <div class="petals" aria-hidden="true">
+    <span class="petal"></span>
+    <span class="petal"></span>
+    <span class="petal"></span>
+    <span class="petal"></span>
+    <span class="petal"></span>
+    <span class="petal"></span>
+    <span class="petal"></span>
+  </div>
+
+  <header class="hero">
+    <p class="hero__eyebrow">— galería de recuerdos —</p>
+    <h1 class="hero__title">
+      <span class="hero__title-line">Luna</span>
+      <span class="hero__title-line hero__title-line--italic">y tú</span>
+    </h1>
+    <p class="hero__quote">
+      «Lo más bonito de los recuerdos es que <em>florecen</em> cada vez que los visitas.»
+    </p>
+    <div class="hero__divider" aria-hidden="true">
+      <span class="hero__line"></span>
+      <span class="hero__heart">♡</span>
+      <span class="hero__line"></span>
+    </div>
+  </header>
+
+  <!--
+    La galería se genera dinámicamente leyendo la carpeta `photos/` del propio repo
+    (https://api.github.com/repos/<owner>/<repo>/contents/photos).
+    Mientras carga, mostramos skeletons iPhone 13.
+  -->
+  <main
+    class="gallery is-loading"
+    id="gallery"
+    data-photos-repo="chorizo007/Luna"
+    data-photos-path="photos"
+    aria-label="Galería de recuerdos"
+    aria-busy="true"
+    aria-live="polite"
+  >
+    <!-- Skeletons iniciales (se sustituyen al cargar) -->
+    <figure class="phone phone--skeleton" aria-hidden="true">
+      <div class="phone__frame"><div class="phone__shimmer"></div><div class="phone__notch"></div><div class="phone__indicator"></div></div>
+    </figure>
+    <figure class="phone phone--skeleton" aria-hidden="true">
+      <div class="phone__frame"><div class="phone__shimmer"></div><div class="phone__notch"></div><div class="phone__indicator"></div></div>
+    </figure>
+    <figure class="phone phone--skeleton" aria-hidden="true">
+      <div class="phone__frame"><div class="phone__shimmer"></div><div class="phone__notch"></div><div class="phone__indicator"></div></div>
+    </figure>
+    <figure class="phone phone--skeleton" aria-hidden="true">
+      <div class="phone__frame"><div class="phone__shimmer"></div><div class="phone__notch"></div><div class="phone__indicator"></div></div>
+    </figure>
+    <figure class="phone phone--skeleton" aria-hidden="true">
+      <div class="phone__frame"><div class="phone__shimmer"></div><div class="phone__notch"></div><div class="phone__indicator"></div></div>
+    </figure>
+    <figure class="phone phone--skeleton" aria-hidden="true">
+      <div class="phone__frame"><div class="phone__shimmer"></div><div class="phone__notch"></div><div class="phone__indicator"></div></div>
+    </figure>
+  </main>
+
+  <!-- Lightbox -->
+  <div class="lightbox" id="lightbox" aria-hidden="true" role="dialog" aria-label="Vista ampliada">
+    <button class="lightbox__close" aria-label="Cerrar">×</button>
+    <button class="lightbox__nav lightbox__nav--prev" aria-label="Anterior">‹</button>
+    <button class="lightbox__nav lightbox__nav--next" aria-label="Siguiente">›</button>
+    <div class="lightbox__stage">
+      <div class="lightbox__phone">
+        <div class="lightbox__image" id="lightboxImage"></div>
+        <div class="phone__notch phone__notch--dark" aria-hidden="true"></div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="foot">
+    <p class="foot__text">Hecho con <span class="foot__heart">♡</span> para ti</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
